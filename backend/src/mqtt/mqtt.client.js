@@ -7,15 +7,27 @@ function localHourKey(date) {
 }
 
 function createMqttClient({ io, state }) {
-  const mqttUrl = process.env.MQTT_URL;
+  //const mqttUrl = process.env.MQTT_URL;
   const topic = process.env.MQTT_TOPIC || "devices/+/+";
-  if (!mqttUrl) throw new Error("Missing MQTT_URL");
+  //if (!mqttUrl) throw new Error("Missing MQTT_URL");
+  
+  const port = Number(process.env.MQTT_PORT || 1883);
 
-  const client = mqtt.connect(mqttUrl);
+  const client = mqtt.connect({
+    protocol: process.env.MQTT_PROTOCOL || 'mqtt',
+    host: process.env.MQTT_HOST || 'localhost',
+    port: port,
+    username: process.env.MQTT_USERNAME || undefined,
+    password: process.env.MQTT_PASSWORD || undefined,
+  });
 
   client.on("connect", () => {
-    console.log("MQTT connected");
+    console.log(`MQTT connected, port: ${port}`);
     client.subscribe(topic);
+  });
+  
+  client.on("error", (err) => {
+    console.error("MQTT error:", err.message);
   });
 
   client.on("message", async (topicStr, buf) => {
