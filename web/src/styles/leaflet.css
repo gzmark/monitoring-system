@@ -1,0 +1,50 @@
+/* Leaflet CSS */
+@import 'leaflet/dist/leaflet.css';
+
+/* Fix for marker icons */
+.leaflet-container {
+  font-family: inherit;
+}
+
+/* Custom marker colors */
+.custom-marker {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.custom-marker.status-normal {
+  color: #10b981;
+}
+
+.custom-marker.status-warning {
+  color: #f59e0b;
+}
+
+.custom-marker.status-critical {
+  color: #ef4444;
+}
+
+.custom-marker.status-offline {
+  color: #9ca3af;
+}
+
+/* Region circle styling */
+.region-circle {
+  fill: rgba(59, 130, 246, 0.15);
+  stroke: rgba(59, 130, 246, 0.6);
+  stroke-width: 2;
+}
+
+/* Popup styling */
+.leaflet-popup-content-wrapper {
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 200px;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}

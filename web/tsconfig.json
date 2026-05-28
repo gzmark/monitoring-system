@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "target": "ESNext", // Or es2015+
+    "lib": ["dom", "dom.iterable", "esnext"], // "esnext" or "es2017" includes Promise, Map, Set, etc.
+    "module": "commonjs",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "allowJs": true,
+    "checkJs": false,
+    "outDir": "./dist",
+    "noEmit": true
+  },
+  "include": ["src"]
+}
